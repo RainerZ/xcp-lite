@@ -8,6 +8,8 @@
 #![crate_type = "lib"]
 // The library crate is named "xcp_test_client"
 #![crate_name = "xcp_test_client"]
+// The XCP protocol code packs values into bytes, the narrowing and sign changing casts are intended
+#![allow(clippy::cast_possible_truncation, clippy::cast_possible_wrap, clippy::cast_sign_loss, clippy::cast_precision_loss)]
 
 mod xcp_client;
 pub use xcp_client::*;

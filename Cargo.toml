@@ -34,7 +34,7 @@ version = "3.0.12"
 
 [workspace.dependencies]
 # Registry (pure Rust, no C/xcplib dependency) with the McRegisterType derive macro, https://github.com/RainerZ/xcp-registry
-xcp_registry = "0.1"
+xcp_registry = "0.2"
 
 # To try a local clone of the registry instead of the published crates, enable:
 # [patch.crates-io]

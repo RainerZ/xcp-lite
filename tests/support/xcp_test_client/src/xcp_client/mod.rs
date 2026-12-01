@@ -1119,9 +1119,7 @@ impl XcpClient {
         let data = self.upload(event_name_len).await?;
         let res = String::from_utf8(data[1..=(event_name_len as usize)].to_vec());
         match res {
-            Ok(event_name) => {
-                return Ok(event_name);
-            }
+            Ok(event_name) => Ok(event_name),
             Err(_) => Err(Box::new(XcpError::new(CRC_CMD_SYNTAX, CC_GET_DAQ_EVENT_INFO)) as Box<dyn Error>),
         }
     }
@@ -1410,8 +1408,7 @@ impl XcpClient {
         }
 
         // Get segment information
-        let mut n = 0;
-        for i in 0..self.max_segments {
+        for (n, i) in (0..self.max_segments).enumerate() {
             let (addr_ext, addr, length, name) = self.get_segment_info(i).await?;
             info!(" Segment {}: {} addr={}:0x{:08X} length={} ", i, name, addr_ext, addr, length);
 
@@ -1419,8 +1416,6 @@ impl XcpClient {
             // Segment relative addressing is ignored, all addresses are treated as raw A2L addr_ext/addr
             // Segment relative addressing would be reg.cal_seg_list.add_cal_seg(name, i as u16, length as u32).unwrap();
             reg.cal_seg_list.add_cal_seg_by_addr(name, Some(n as u8), addr_ext, addr, length as u32).unwrap();
-
-            n += 1;
         }
 
         Ok(())
@@ -1537,10 +1532,7 @@ impl XcpClient {
             A2lType {
                 size,
                 encoding: A2lTypeEncoding::Unsigned,
-            } => {
-                let v = value as u64;
-                v
-            }
+            } => value as u64,
             _ => {
                 error!("set_value_f64: unsupported type {:?}", value_type);
                 return Err(Box::new(XcpError::new(ERROR_TYPE_MISMATCH, 0)) as Box<dyn Error>);
@@ -1670,7 +1662,7 @@ impl XcpClient {
         for (event, count) in event_map.into_iter() {
             event_list.push((event, count));
         }
-        event_list.sort_by(|a, b| a.0.cmp(&b.0));
+        event_list.sort_by_key(|a| a.0);
 
         // Alloc a DAQ list for each event
         assert!(event_count <= 1024, "event_count > 1024");

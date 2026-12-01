@@ -103,7 +103,7 @@ impl<const N: usize> DaqEvent<N> {
     #[allow(clippy::too_many_arguments)]
     pub fn add_capture(&mut self, name: &'static str, size: usize, value_type: McValueType, x_dim: u16, y_dim: u16, mc_support_data: McSupportData) -> i16 {
         let event_offset: i16 = self.allocate(size); // Address offset (signed) relative to event memory context (XCP_ADDR_EXT_DYN)
-        trace!("Allocate DAQ buffer for {}, TLS OFFSET = {} {:?} and register measurement", name, event_offset, &value_type);
+        trace!("Allocate DAQ buffer for {}, TLS OFFSET = {} {:?} and register measurement", name, event_offset, value_type);
         let event = self.get_xcp_event();
         if let Some(reg) = registry::get_lock().as_mut() {
             if let Err(e) = reg.instance_list.add_instance(
@@ -398,9 +398,10 @@ macro_rules! daq_serialize {
                 byte_offset = $daq_event.add_capture(
                     stringify!($id),
                     std::mem::size_of_val(&$id),
-                    McValueType::new_blob(annotation),
-                    $daq_event.buffer.len().try_into().expect("buffer too large"), // x_dim is buffer size in bytes
-                    1,                                                             // y_dim
+                    // The maximum size in bytes is the buffer size, a blob has no dimensions
+                    McValueType::new_blob(annotation, $daq_event.buffer.len().try_into().expect("buffer too large")),
+                    1, // x_dim
+                    1, // y_dim
                     mc_support_data,
                 );
                 DAQ_OFFSET__.store(byte_offset, std::sync::atomic::Ordering::Relaxed);

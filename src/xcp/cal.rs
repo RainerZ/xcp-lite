@@ -495,7 +495,7 @@ mod cal_tests {
         info!("Save to file {}", path.display());
         let file = std::fs::File::create(path)?;
         let mut writer = std::io::BufWriter::new(file);
-        let s = serde_json::to_string(page).map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, format!("serde_json::to_string failed: {}", e)))?;
+        let s = serde_json::to_string(page).map_err(|e| std::io::Error::other(format!("serde_json::to_string failed: {}", e)))?;
         std::io::Write::write_all(&mut writer, s.as_ref())?;
         Ok(())
     }
@@ -680,9 +680,6 @@ mod cal_tests {
         assert_eq!(cal_seg.read_lock().test_byte, 0x55, "test_byte != 0x55 from RAM");
         assert_eq!(cal_seg1.read_lock().test_byte, 0x55, "test_byte != 0x55 from RAM");
         assert_eq!(cal_seg2.read_lock().test_byte, 0x55, "test_byte != 0x55 from RAM");
-        drop(cal_seg2);
-        drop(cal_seg1);
-        let _ = cal_seg;
 
         std::fs::remove_file("test_cal_seg.json").ok();
     }

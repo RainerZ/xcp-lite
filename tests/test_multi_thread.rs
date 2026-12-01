@@ -203,7 +203,7 @@ fn task(index: usize) {
         };
 
         // Sleep for a tunable amount of time
-        thread::sleep(Duration::from_micros(cycle_time_us as u64));
+        thread::sleep(Duration::from_micros(cycle_time_us));
 
         time = Xcp::get().get_clock();
         let _ = time;
@@ -276,7 +276,7 @@ fn task(index: usize) {
         event.trigger();
 
         // Check for termination and check server is healthy
-        if loop_counter % 256 == 0 {
+        if loop_counter.is_multiple_of(256) {
             // Check for termination
             if !run {
                 break;
