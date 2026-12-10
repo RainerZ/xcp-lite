@@ -32,7 +32,6 @@ include = [
 [workspace]
 members = [
     "tests/support/xcp_test_client",  
-    "xcp_idl_generator",      
     "examples/common",
     "examples/all_features_demo",
     "examples/hello_xcp",
@@ -41,6 +40,7 @@ members = [
     "examples/single_thread_demo",
     "examples/multi_thread_demo",
     "examples/point_cloud_demo",
+    "examples/point_cloud_demo/xcp_idl_generator",
     "examples/rayon_demo",
     "examples/tokio_demo",
 ]
@@ -124,10 +124,6 @@ regex = "1.13.1"
 # Used to handle json parameter files (optional)
 serde = "1.0"
 serde_json =  "1.0"  
-
-# proc-macro CDR IDL generator for structs
-xcp_idl_generator  = { path = "./xcp_idl_generator/"}
-xcp_idl_generator_derive  = { path = "./xcp_idl_generator/xcp_idl_generator_derive/"}
 
 # Registry (pure Rust, no C/xcplib dependency) with the McRegisterType derive macro
 xcp_registry = { workspace = true }

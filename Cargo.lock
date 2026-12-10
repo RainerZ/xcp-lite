@@ -1518,6 +1518,7 @@ dependencies = [
  "rayon",
  "serde",
  "serde_json",
+ "xcp_idl_generator",
  "xcp_lite",
  "xcp_registry",
 ]
@@ -2367,8 +2368,6 @@ dependencies = [
  "stats_alloc",
  "thiserror",
  "tokio",
- "xcp_idl_generator",
- "xcp_idl_generator_derive",
  "xcp_registry",
  "xcp_test_client",
 ]

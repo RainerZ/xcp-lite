@@ -13,7 +13,7 @@ calibration-segment wrapper, and measurement macros. Used with tools like Vector
 
 - Root crate `xcp_lite` — **library only** (no `src/main.rs`): `src/lib.rs`, `src/xcp/`
   (`mod.rs`, `cal.rs`, …), `src/metrics/`.
-- Workspace members: `xcp_idl_generator`, `tests/support/xcp_test_client`
+- Workspace members: `tests/support/xcp_test_client`
   (pkg `xcp_test_client`), `examples/common` (pkg `example_common`), and the example bins.
 - The registry crates `xcp_registry` and `xcp_registry_derive` are **not in this repository**.
   They are crates.io dependencies (`[workspace.dependencies]` in the root `Cargo.toml`), their
@@ -22,7 +22,9 @@ calibration-segment wrapper, and measurement macros. Used with tools like Vector
   (do not commit that).
 - Examples (each a bin with its own `CANape/` project + README): `all_features_demo`,
   `hello_xcp`, `calibration_demo`, `struct_measurement_demo`, `single_thread_demo`,
-  `multi_thread_demo`, `rayon_demo`, `tokio_demo`, `point_cloud_demo`.
+  `multi_thread_demo`, `rayon_demo`, `tokio_demo`, `point_cloud_demo`. `point_cloud_demo` has its own
+  CDR IDL generator crates (`examples/point_cloud_demo/xcp_idl_generator`, workspace members) and its
+  `daq_serialize!` macro; `xcp_lite` itself has no serialized capture.
   (`examples/heap_demo` is a CANape folder only, not a crate.)
 - `examples/README.md` is a hub with common run/CLI docs; per-example READMEs link back to it;
   the root README `## Examples` links to the hub.

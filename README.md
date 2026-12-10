@@ -13,7 +13,7 @@ The Rust implementation provides its own in memory registry for measurement and 
  
 Main purpose was to experiment with Rust and to demonstrate some more advanced features of measurement and calibration with CANape:
 
-- Automatic A2L and IDL generation with proc-macros
+- Automatic A2L generation with proc-macros; IDL generation for CDR serialized data in the point cloud example
 - A transparent Rust wrapper type for calibration variables which provides synchronized and memory safe calibration access
 - Support for offline calibration, calibration page switching, reinit, load and save to json file
 - Measurement of dynamic variables from stack or heap
