@@ -398,9 +398,9 @@ macro_rules! daq_serialize {
                 byte_offset = $daq_event.add_capture(
                     stringify!($id),
                     std::mem::size_of_val(&$id),
-                    McValueType::new_blob(annotation),
-                    $daq_event.buffer.len().try_into().expect("buffer too large"), // x_dim is buffer size in bytes
-                    1,                                                             // y_dim
+                    McValueType::new_blob(annotation, $daq_event.buffer.len().try_into().expect("buffer too large")), // max size: the buffer
+                    1,
+                    1,
                     mc_support_data,
                 );
                 DAQ_OFFSET__.store(byte_offset, std::sync::atomic::Ordering::Relaxed);

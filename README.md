@@ -55,7 +55,7 @@ build, run and command line instructions common to all of them.
 Besides `xcp_lite` itself, a crate that uses it needs these **direct dependencies** in its
 `Cargo.toml` (see the [examples](examples/README.md)):
 
-- `xcp_registry = "0.1"`, when it uses `#[derive(McRegisterType)]` or `#[derive(McRegisterEnum)]`:
+- `xcp_registry = "0.2"`, when it uses `#[derive(McRegisterType)]` or `#[derive(McRegisterEnum)]`:
   the generated code refers to the crate by its name `::xcp_registry`. Its version must be
   compatible with the one `xcp_lite` uses.
 - `linkme`, when it uses `cal_seg!` with the default feature `linkme` (see the note above).
