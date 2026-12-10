@@ -12,6 +12,7 @@ All notable changes to Rust xcp-lite are documented in this file.
 - xcp_lite no longer depends on the derive macro crate directly, it was not used.
 - `xcp_registry` 0.2: `McValueType::Blob` carries the maximum size (`Blob { idl, size }`), `daq_serialize!` registers the blob with its buffer size there instead of as x dimension; the A2L file is unchanged. 0.2 also reads `AXIS_PTS`, curves and maps without `MATRIX_DIM`, `BLOB` objects with an `ObjectDescription`, and keeps access qualifiers in an A2L round trip.
 - The CDR IDL generator crates `xcp_idl_generator` and `xcp_idl_generator_derive` and the macro `daq_serialize!` move to `point_cloud_demo` (`examples/point_cloud_demo/xcp_idl_generator`, the macro in its `src/main.rs`). `xcp_lite` no longer depends on them and no longer re-exports their prelude (`IdlGenerator`, `GeneratorCollection`, `IDL`, `ctor`, `lazy_static`, ...); an application which used `daq_serialize!` copies both from the example.
+- crates.io metadata: valid categories (`automotive`, `embedded`) and at most five keywords, the same as `xcp_registry` and `xcpclient`.
 - The crate package holds only what the build needs (`include` in `Cargo.toml`): the Rust sources, `build.rs`, `rustfmt.toml`, the C sources and headers of xcplib with its license, the configuration override, README, CHANGELOG and the licenses; 1.4 MB instead of 17 MB.
 
 
