@@ -3,6 +3,14 @@
 All notable changes to Rust xcp-lite are documented in this file.
 
 
+## [V3.0.14]
+
+- Bugfix: events with an id above 63 can be measured. xcplib was configured for 64 events (`OPTION_DAQ_EVENT_COUNT`) while `XcpEvent::XCP_MAX_EVENTS` allowed 1024, so later events were written to the A2L file but the start of a measurement failed with "Parameter out of range". Both limits are now 1000, the maximum xcplib accepts.
+- The memory for the DAQ lists (`OPTION_DAQ_MEM_SIZE`) is increased from 8 KB to 32 KB. With 8 KB at most 315 events could be measured at the same time, now all 1000 with one signal each, or fewer events with about 5000 signals.
+- xcplib updated from V2.3.4 to V2.5.0 (branch dev-2.4.5): fixes a data race in the clock (timestamps of one thread could go backwards), robust A2L and ELF file upload, unaligned writes, several checks of XCP commands, less cache line sharing in the transmit queue. The new contexts and spans (`OPTION_DAQ_CONTEXT_LIST`) and the experimental VLSD DAQ lists (`OPTION_DAQ_VLSD`) are disabled in `xcplib_rust_cfg.h`.
+- The submodule `xcplib` refers to <https://github.com/RainerZ/XCPlite> until this xcplib version is released. Existing clones need `git submodule sync` before `git submodule update`.
+
+
 ## [V3.0.12]
 
 - The registry crate `xcp_registry` and its derive macro crate have moved to their own repository, <https://github.com/RainerZ/xcp-registry>, and are published on crates.io. xcp-lite, the examples and `xcp_test_client` now use `xcp_registry` version 0.2 from crates.io. The folders `xcp_registry` and `xcp_register_type_derive` are removed from this repository.

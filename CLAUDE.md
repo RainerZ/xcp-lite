@@ -125,6 +125,8 @@ Notable active options:
 - `OPTION_CAL_SEGMENT_EPK` — calibration segment index 0 is reserved for the EPK version string; `CalSeg` indices start at 1.
 - `OPTION_CAL_SEGMENTS_ABS` is **not defined** — addressing is segment-relative (address extension 0 = segment-relative, encodes segment index in high word of address).
 - `OPTION_QUEUE_64_VAR_SIZE` — 64-bit lock-free variable-size transmit queue; no locking on the DAQ producer path.
+- `OPTION_DAQ_CONTEXT_LIST` is **not defined** — contexts and spans need `OPTION_DAQ_EVENT_LIST` (`#error` in `xcp_cfg.h`).
+- `OPTION_DAQ_VLSD` is **not defined** — experimental, supported in the default configuration of xcplib only.
 - `OPTION_ENABLE_PERSISTENCE` is **not defined** — no BIN file persistence; A2L is always regenerated at startup.
 - `OPTION_SECTION_REGISTRATION` — defined only because xcplib (≥ V2.3.2) rejects `OPTION_DAQ_EVENT_LIST` off without it (`#error` in `xcplib.h`, missing `__start_xcp_evts` in `xcplite.c`). Rust uses no C event/calseg macros, so the `xcp_evts`/`xcp_cals` sections stay empty and events/segments are still created at runtime by Rust. Side effect: xcplib `#error`s on MSVC with this option, so Windows builds are not supported.
 
